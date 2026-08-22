@@ -1,0 +1,2244 @@
+/* ==========================================
+   RESET & VARIABLE CONFIGURATION
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-color: #000000;
+    --card-bg: #0a0a0a;
+    --text-white: #ffffff;
+    --text-gray: #888888;
+    --accent-cyan: #fffffd;
+    --font-heading: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-poppins: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-white);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+}
+
+/* ==========================================
+   SECTION 1: HERO SECTION
+   ========================================== */
+.hero-section {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 650px;
+    background-color: var(--bg-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Cybernetic Radar / Orbital Ring */
+.cyber-object {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1000px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Glow Putih di Tengah */
+.glow-core {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.1) 60%, transparent 100%);
+    border-radius: 50%;
+    filter: blur(20px);
+}
+
+/* Cincin Melingkar Futuristik */
+.ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px dashed rgba(255, 255, 255, 0.4);
+}
+
+.ring-1 {
+    width: 480px;
+    height: 480px;
+    border-style: solid;
+    border-color: rgba(255, 255, 255, 0.2) transparent rgba(255, 255, 255, 0.8) transparent;
+    border-width: 2px;
+    animation: rotate3d-1 12s linear infinite;
+}
+
+.ring-2 {
+    width: 380px;
+    height: 380px;
+    border-color: rgba(255, 255, 255, 0.5);
+    animation: rotate3d-2 8s linear infinite reverse;
+}
+
+.ring-3 {
+    width: 280px;
+    height: 280px;
+    border: 2px dotted rgba(255, 255, 255, 0.7);
+    animation: rotate3d-1 6s linear infinite;
+}
+
+/* Sphere Grid */
+.grid-sphere {
+    position: absolute;
+    width: 520px;
+    height: 520px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    box-shadow: inset 0 0 30px rgba(255, 255, 255, 0.1);
+    transform: rotateX(65deg) rotateY(15deg);
+    animation: pulse-sphere 4s ease-in-out infinite alternate;
+}
+
+/* Keyframes Rotasi 3D Benda Futuristik */
+@keyframes rotate3d-1 {
+    0% { transform: rotateX(60deg) rotateY(-20deg) rotateZ(0deg); }
+    100% { transform: rotateX(60deg) rotateY(-20deg) rotateZ(360deg); }
+}
+
+@keyframes rotate3d-2 {
+    0% { transform: rotateX(-50deg) rotateY(30deg) rotateZ(0deg); }
+    100% { transform: rotateX(-50deg) rotateY(30deg) rotateZ(360deg); }
+}
+
+@keyframes pulse-sphere {
+    0% { transform: rotateX(65deg) rotateY(15deg) scale(0.95); opacity: 0.5; }
+    100% { transform: rotateX(65deg) rotateY(15deg) scale(1.05); opacity: 0.9; }
+}
+
+/* Layout Content Hero */
+.hero-container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto 1fr auto;
+}
+
+.top-left { 
+    grid-column: 1; 
+    grid-row: 1; 
+    font-family: var(--font-heading); 
+    font-size: 0.9rem; 
+}
+
+.top-right { 
+    grid-column: 2; 
+    grid-row: 1; 
+    text-align: right; 
+    font-family: var(--font-heading); 
+    font-size: 0.9rem; 
+}
+
+/* Judul Utama Ketikan */
+.big-title {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: var(--font-heading);
+    font-size: clamp(3.5rem, 8vw, 8.5rem);
+    font-weight: 900;
+    letter-spacing: -2px;
+    text-transform: uppercase;
+    text-shadow: 0 0 25px rgba(255, 255, 255, 0.7);
+    z-index: 3;
+    white-space: nowrap;
+}
+
+/* Cursor Berkedip Ketikan */
+.cursor {
+    font-weight: 300;
+    margin-left: 5px;
+    animation: blink 0.7s infinite;
+    color: var(--text-white);
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+.profile {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+}
+
+.profile img {
+    max-height: 350px;
+    object-fit: contain;
+}
+
+.bottom-left {
+    grid-column: 1;
+    grid-row: 3;
+    align-self: end;
+    font-family: var(--font-poppins);
+    font-size: 0.9rem;
+    color: var(--text-gray);
+}
+
+.bottom-right {
+    grid-column: 2;
+    grid-row: 3;
+    align-self: end;
+    text-align: right;
+    font-size: 0.85rem;
+    color: var(--text-gray);
+    max-width: 300px;
+    justify-self: end;
+}
+
+/* Pita Running Text (Slanted Banner) */
+/* Container Utama Baris Running Text */
+/* 1. HERO SECTION HARUS POSISI RELATIVE & FLEX */
+.hero-section {
+    position: relative;
+    width: 100%;
+    min-height: 100vh; /* Memenuhi 1 layar penuh */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Mendorong footer-bar ke paling bawah */
+    overflow: hidden;
+    background-color: #000; /* Atau warna background hero kamu */
+}
+
+/* 2. FOOTER BAR DIPAKSA DI BAWAH */
+.footer-bar {
+    width: 100%;
+    background-color: #ffffff;
+    color: #000000;
+    overflow: hidden;
+    padding: 12px 0;
+    position: relative;
+    z-index: 10; /* Agar berada di atas elemen background/grid */
+    margin-top: auto; /* Memastikan nempel di paling bawah */
+}
+
+/* 3. RUNNING TEXT (SEAMLESS SCROLL) */
+.marquee {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.ticker {
+    display: flex;
+    gap: 40px; /* Jarak antar kata */
+    white-space: nowrap;
+    
+    /* Jalankan animasi bergerak ke kiri tanpa henti */
+    animation: marquee-scroll 12s linear infinite;
+}
+
+.ticker-item {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Keyframes untuk membuat teks jalan terus menerus (Seamless Loop) */
+@keyframes marquee-scroll {
+    0% {
+        transform: translateX(110%);
+    }
+    100% {
+        transform: translateX(-110%); /* Geser sejauh 50% (setengah dari total lebar teks terduplikasi) */
+    }
+}
+
+/* ==========================================
+   SECTION 2: ABOUT SECTION (GLITCH SYSTEM)
+   ========================================== */
+.about-section {
+    position: relative;
+    padding: 120px 5% 80px 5%;
+    min-height: 100vh;
+    background-color: var(--bg-color);
+}
+
+.scanlines {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 2;
+    background: linear-gradient(
+        rgba(18, 16, 16, 0) 50%, 
+        rgba(0, 0, 0, 0.25) 50%
+    );
+    background-size: 100% 4px;
+    opacity: 0.6;
+}
+
+.grid-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: 40px 40px;
+    background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    z-index: 0;
+}
+
+.about-container {
+    position: relative;
+    z-index: 3;
+    max-width: 1300px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.left-col {
+    position: relative;
+}
+
+.sub-heading {
+    color: var(--text-white);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 20px;
+    opacity: 0.8;
+}
+
+.main-title {
+    font-family: var(--font-heading);
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -2px;
+    text-transform: uppercase;
+    color: var(--text-white);
+}
+
+.status-dot-error {
+    width: 16px;
+    height: 16px;
+    background-color: var(--text-white);
+    border-radius: 50%;
+    margin-top: 60px;
+    box-shadow: 0 0 12px var(--text-white);
+    animation: pulse-glitch 0.4s infinite alternate;
+}
+
+.right-col {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.title-wrapper {
+    border-left: 3px solid var(--text-white);
+    padding-left: 20px;
+}
+
+.title-wrapper h3 {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 900;
+    line-height: 1.2;
+    letter-spacing: 0.5px;
+    color: var(--text-white);
+}
+
+.description p {
+    color: var(--text-gray);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.stat-card {
+    background-color: var(--card-bg);
+    border: 1px solid #333333;
+    border-radius: 12px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    border-color: var(--text-white);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+.stat-number {
+    font-family: var(--font-heading);
+    font-size: 3.5rem;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--text-white);
+}
+
+.stat-label {
+    font-size: 0.75rem;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--text-gray);
+}
+
+/* Glitch Animation Effects */
+.glitch-extreme {
+    position: relative;
+    display: inline-block;
+}
+
+.glitch-extreme::before {
+    content: attr(data-text);
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: var(--bg-color);
+    color: var(--text-white);
+    text-shadow: -3px 0 #888;
+    clip: rect(0, 900px, 0, 0);
+    animation: glitch-slice-1 2s infinite linear alternate-reverse;
+}
+
+.glitch-extreme::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: var(--bg-color);
+    color: var(--text-white);
+    text-shadow: 3px 0 var(--text-white);
+    clip: rect(0, 900px, 0, 0);
+    animation: glitch-slice-2 1.5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-slice-1 {
+    0% { clip: rect(20px, 9999px, 50px, 0); transform: skew(0.5deg) translate(-2px, 0); }
+    10% { clip: rect(80px, 9999px, 100px, 0); transform: skew(-1deg) translate(2px, 0); }
+    20% { clip: rect(10px, 9999px, 40px, 0); transform: skew(0.2deg) translate(0, 0); }
+    30% { clip: rect(90px, 9999px, 120px, 0); transform: skew(0.8deg) translate(-4px, 1px); }
+    40% { clip: rect(0, 0, 0, 0); }
+    50% { clip: rect(30px, 9999px, 60px, 0); transform: skew(-0.5deg) translate(3px, -1px); }
+    70% { clip: rect(110px, 9999px, 130px, 0); transform: skew(1.2deg) translate(-1px, 0); }
+    100% { clip: rect(50px, 9999px, 80px, 0); transform: skew(0deg) translate(0, 0); }
+}
+
+@keyframes glitch-slice-2 {
+    0% { clip: rect(90px, 9999px, 110px, 0); transform: skew(-0.8deg) translate(3px, 0); }
+    15% { clip: rect(10px, 9999px, 30px, 0); transform: skew(0.5deg) translate(-2px, 0); }
+    30% { clip: rect(0, 0, 0, 0); }
+    45% { clip: rect(70px, 9999px, 90px, 0); transform: skew(-1deg) translate(4px, -1px); }
+    60% { clip: rect(40px, 9999px, 70px, 0); transform: skew(0.3deg) translate(-3px, 1px); }
+    80% { clip: rect(120px, 9999px, 140px, 0); transform: skew(-0.2deg) translate(1px, 0); }
+    100% { clip: rect(25px, 9999px, 55px, 0); transform: skew(0deg) translate(0, 0); }
+}
+
+.error-flicker {
+    animation: flicker-shake 3s infinite;
+}
+
+@keyframes flicker-shake {
+    0%, 100% { opacity: 1; transform: translate(0, 0); }
+    31% { opacity: 1; transform: translate(0, 0); }
+    32% { opacity: 0.2; transform: translate(-3px, 1px); }
+    33% { opacity: 0.9; transform: translate(2px, -1px); }
+    34% { opacity: 0; transform: translate(0, 0); }
+    35% { opacity: 1; transform: translate(0, 0); }
+    78% { opacity: 1; transform: translate(0, 0); }
+    79% { opacity: 0.4; transform: translate(2px, 2px); }
+    80% { opacity: 1; transform: translate(0, 0); }
+}
+
+@keyframes pulse-glitch {
+    0% { opacity: 0.2; transform: scale(0.8); box-shadow: 0 0 2px #fff; }
+    50% { opacity: 1; transform: scale(1.2); box-shadow: 0 0 15px #fff; }
+    100% { opacity: 0.5; transform: scale(0.9); box-shadow: 0 0 5px #fff; }
+}
+
+/* ==========================================
+   SECTION 3: INFINITE SCROLL PROJECT GALLERY
+   ========================================== */
+.projects-gallery-section {
+    position: relative;
+    padding: 80px 0 100px 0;
+    background-color: var(--bg-color);
+    overflow: hidden;
+}
+
+.gallery-header {
+    text-align: center;
+    margin-bottom: 50px;
+    padding: 0 20px;
+}
+
+.gallery-title {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 900;
+    color: var(--text-white);
+    letter-spacing: -1px;
+}
+
+/* Wrapper Baris Galeri */
+.marquee-gallery {
+    width: 100%;
+    overflow: hidden;
+    margin-bottom: 25px;
+    padding: 10px 0;
+    display: flex;
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+/* Track Animasi */
+.gallery-track {
+    display: flex;
+    gap: 25px;
+    width: max-content;
+}
+
+/* Baris Atas: Kiri */
+.track-left {
+    animation: scroll-left 25s linear infinite;
+}
+
+/* Baris Bawah: Kanan */
+.track-right {
+    animation: scroll-right 25s linear infinite;
+}
+
+.marquee-gallery:hover .gallery-track {
+    animation-play-state: paused;
+}
+
+/* Styling Kartu Proyek */
+.project-card {
+    position: relative;
+    width: 380px;
+    height: 240px;
+    background-color: #111111;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #222222;
+    flex-shrink: 0;
+    transition: all 0.4s ease;
+    cursor: pointer;
+    text-decoration: none; 
+}
+
+.project-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.85;
+    transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+/* Overlay Informasi */
+.card-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.95), transparent);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    transform: translateY(10px);
+    opacity: 0.9;
+    transition: all 0.3s ease;
+}
+
+.card-info h4 {
+    font-family: var(--font-heading);
+    color: var(--text-white);
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.card-info .tag {
+    font-size: 0.75rem;
+    background-color: rgba(255, 255, 255, 0.2);
+    color: var(--text-white);
+    padding: 4px 10px;
+    border-radius: 20px;
+    backdrop-filter: blur(5px);
+}
+
+.project-card:hover {
+    border-color: var(--text-white);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+    transform: scale(1.03);
+}
+
+.project-card:hover img {
+    opacity: 1;
+    transform: scale(1.08);
+}
+
+.project-card:hover .card-info {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* Keyframes Gerakan Kiri & Kanan */
+@keyframes scroll-left {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+@keyframes scroll-right {
+    0% { transform: translateX(-50%); }
+    100% { transform: translateX(0); }
+}
+
+/* ==========================================
+   SECTION 4: TOOLS / BENTO GRID SECTION
+   ========================================== */
+.tools-section {
+    position: relative;
+    padding: 100px 5%;
+    background-color: var(--bg-color);
+    color: var(--text-white);
+}
+
+.tools-container {
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+/* Header Section & Subtitles */
+.tools-header {
+    margin-bottom: 50px;
+}
+
+.tools-header h2,
+.title-white {
+    font-family: var(--font-heading);
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -2px;
+    color: var(--text-white);
+    text-transform: uppercase;
+}
+
+.tools-header h2.title-gray {
+    color: #333333;
+}
+
+.tools-section h3.title-white {
+    margin-bottom: 25px;
+}
+
+/* Bento Grid System */
+.bento-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 60px;
+}
+
+/* Standard Bento Card */
+.bento-card {
+    position: relative;
+    background-color: #121920;
+    border-radius: 20px;
+    padding: 30px;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.bento-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Card Span 2 Kolom */
+.bento-card.span-2 {
+    grid-column: span 2;
+}
+
+/* Card Cyan / White Theme Accent */
+.bento-card.card-cyan {
+    background-color: var(--text-white);
+    color: #0d131a;
+}
+
+.bento-card.card-cyan:hover {
+    box-shadow: 0 0 35px rgba(114, 203, 211, 0.4);
+}
+
+/* Number Tag // 01, // 02 */
+.card-num {
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    opacity: 0.6;
+    margin-bottom: 25px;
+}
+
+/* Judul Teknologi */
+.card-title {
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+    z-index: 2;
+}
+
+.card-cyan .card-title {
+    color: var(--bg-color);
+}
+
+/* Sub-deskripsi */
+.card-sub {
+    font-family: var(--font-heading);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    opacity: 0.5;
+    text-transform: uppercase;
+    z-index: 2;
+}
+
+/* Tag Pills Group */
+.tag-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 25px;
+    z-index: 2;
+}
+
+.pill-tag {
+    font-family: var(--font-heading);
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 6px 14px;
+    border-radius: 20px;
+    background-color: rgba(0, 0, 0, 0.15);
+    color: var(--bg-color);
+    letter-spacing: 0.5px;
+}
+
+.pill-tag.outline {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: var(--text-white);
+}
+
+/* Background Watermark Text */
+.watermark-text {
+    position: absolute;
+    bottom: -15px;
+    left: 10px;
+    font-family: var(--font-heading);
+    font-size: 5rem;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -2px;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.06;
+    color: var(--text-white);
+    user-select: none;
+}
+
+.card-cyan .watermark-text {
+    opacity: 0.08;
+    color: var(--bg-color);
+}
+
+/* ==========================================
+   SECTION 5: STACKED CARDS SECTION
+   ========================================== */
+.stacked-projects-section {
+    background-color: #f2f2f2;
+    padding: 80px 5% 120px 5%;
+}
+
+.section-title-wrapper {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.title-main {
+    font-family: var(--font-heading);
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 900;
+    color: var(--bg-color);
+    letter-spacing: -2px;
+}
+
+/* Container Tumpukan Kartu */
+.cards-stack-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+/* Styling Utama Setiap Kartu */
+.stack-card {
+    position: sticky;
+    top: 100px;
+    width: 100%;
+    min-height: 500px;
+    background-color: #08090a;
+    border-radius: 32px;
+    padding: 60px;
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Custom Offset Top untuk Efek Penumpukan */
+.stack-card.card-1 { top: 80px; }
+.stack-card.card-2 { top: 100px; }
+.stack-card.card-3 { top: 120px; }
+
+/* Grid Layout di Dalam Kartu */
+.card-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    height: 100%;
+}
+
+.project-num {
+    font-family: var(--font-heading);
+    color: var(--accent-cyan);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.project-title {
+    font-family: var(--font-heading);
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 900;
+    color: var(--text-white);
+    line-height: 1;
+    margin-bottom: 20px;
+    letter-spacing: -1px;
+}
+
+.project-desc {
+    color: var(--text-gray);
+    font-size: 1rem;
+    line-height: 1.6;
+    max-width: 450px;
+}
+
+/* Gambar Kartu */
+.card-image {
+    width: 100%;
+    height: 350px;
+    border-radius: 20px;
+    overflow: hidden;
+    background-color: #1a1a1a;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ==========================================
+   SECTION 6: TIMELINE 3D (PENGALAMAN & PENDIDIKAN)
+   ========================================== */
+.experience-section {
+    position: relative;
+    padding: 100px 5%;
+    background-color: var(--bg-color);
+    perspective: 1000px;
+}
+
+.experience-container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 60px;
+    color: var(--text-white);
+}
+
+.highlight-text {
+    color: var(--text-gray);
+}
+
+.timeline-3d {
+    position: relative;
+    border-left: 2px solid rgba(255, 255, 255, 0.15);
+    padding-left: 40px;
+    margin-left: 20px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 50px;
+    transform-style: preserve-3d;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: -49px;
+    top: 5px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background-color: var(--text-white);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+}
+
+.timeline-content {
+    background-color: var(--card-bg);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 30px;
+    transition: all 0.4s ease;
+}
+
+.timeline-content:hover {
+    border-color: var(--text-white);
+    transform: perspective(1000px) rotateX(-5deg) translateZ(15px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+}
+
+.timeline-date {
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-gray);
+    letter-spacing: 1px;
+}
+
+.timeline-role {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    color: var(--text-white);
+    margin: 8px 0 4px 0;
+}
+
+.timeline-company {
+    font-size: 0.95rem;
+    color: var(--accent-cyan);
+    margin-bottom: 15px;
+    font-weight: 500;
+}
+
+.timeline-content p {
+    color: var(--text-gray);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+/* ==========================================
+   SECTION 7: KONTAK & FORMULIR 3D
+   ========================================== */
+.contact-section {
+    padding: 100px 5%;
+    background-color: var(--bg-color);
+    perspective: 1200px;
+}
+
+.contact-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ==========================================
+   INTRO / PRELOADER SCREEN STYLES
+   ========================================== */
+#intro-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: #080808; /* Warna latar futuristik */
+    z-index: 99999;            /* Memastikan berada paling depan */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+/* Hilangkan scroll saat intro berjalan */
+body.loading {
+    overflow: hidden;
+}
+
+.intro-content {
+    text-align: center;
+    max-width: 500px;
+    width: 85%;
+}
+
+.intro-hello {
+    display: block;
+    font-size: 0.9rem;
+    letter-spacing: 4px;
+    color: #888888;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    animation: fadeInDown 0.8s ease forwards;
+}
+
+.intro-name {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+}
+
+/* Progress Bar */
+.loader-bar-container {
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 12px;
+}
+
+.loader-bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #ffffff, #888888);
+    transition: width 0.1s ease-out;
+}
+
+/* Counter Angka (%) */
+.loader-percentage {
+    font-size: 1rem;
+    color: #aaaaaa;
+    font-family: monospace;
+    font-weight: 600;
+}
+
+/* Class Hilang / Fade Out saat Selesai */
+#intro-screen.fade-out {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* Animasi sederhana */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(5);
+    }
+}
+
+/* ==========================================
+   STAR FIELD
+   ========================================== */
+
+#stars{
+    position:absolute;
+    inset:0;
+    overflow:hidden;
+    z-index:0;
+    pointer-events:none;
+}
+
+.star{
+    position:absolute;
+    background:#fff;
+    border-radius:50%;
+    animation:twinkle linear infinite;
+}
+
+@keyframes twinkle{
+
+    0%,100%{
+        opacity:.2;
+        transform:scale(1);
+    }
+
+    50%{
+        opacity:1;
+        transform:scale(1.8);
+    }
+
+}
+
+#stars{
+    z-index:0;
+}
+
+.cyber-object{
+    z-index:1;
+}
+
+.hero-container{
+    z-index:2;
+    position:relative;
+}
+/* ===============================
+   GALAXY BACKGROUND
+================================== */
+
+#space{
+    position:absolute;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:0;
+}
+
+.star{
+    position:absolute;
+    background:white;
+    border-radius:50%;
+    animation:twinkle linear infinite;
+}
+
+@keyframes twinkle{
+
+    0%,100%{
+        opacity:.15;
+        transform:scale(1);
+    }
+
+    50%{
+        opacity:1;
+        transform:scale(1.8);
+    }
+
+}
+
+/* ===============================
+   METEOR
+================================== */
+
+.meteor {
+    position: absolute;
+    width: 2px;
+    height: 100px;
+    background: linear-gradient(white, transparent);
+    transform: rotate(45deg);
+    animation: meteorFall 5s linear infinite;
+}
+
+@keyframes meteorFall {
+    0% {
+        transform: translate(0, 0) rotate(45deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(-500px, 500px) rotate(45deg);
+        opacity: 0;
+    }
+}
+
+.hero-section{
+
+    position:relative;
+    overflow:hidden;
+
+}
+
+#space{
+
+    z-index:0;
+
+}
+
+.cyber-object{
+
+    z-index:2;
+
+}
+
+.hero-container{
+
+    position:relative;
+    z-index:3;
+
+}
+
+/* =====================================================
+   FUTURISTIC CUSTOM CURSOR
+   ===================================================== */
+
+* {
+    cursor: none !important;
+}
+
+/* MAIN CURSOR */
+
+.cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 80px;
+    height: 80px;
+
+    pointer-events: none;
+    z-index: 999999;
+
+    transform: translate(-50%, -50%);
+
+    mix-blend-mode: difference;
+}
+
+/* CORE */
+
+.cursor-core {
+    position: absolute;
+
+    width: 5px;
+    height: 5px;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    background: #fff;
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 5px #fff,
+        0 0 15px rgba(255,255,255,.9),
+        0 0 30px rgba(255,255,255,.5);
+
+    transition: 
+        width .3s ease,
+        height .3s ease;
+}
+
+
+/* OUTER RING */
+
+.cursor-ring {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(255,255,255,.7);
+}
+
+
+/* RING 1 */
+
+.cursor-ring-1 {
+    width: 42px;
+    height: 42px;
+
+    animation: cursorRotate 8s linear infinite;
+}
+
+
+/* RING 2 */
+
+.cursor-ring-2 {
+    width: 62px;
+    height: 62px;
+
+    border: 1px dashed rgba(255,255,255,.35);
+
+    animation: cursorRotateReverse 12s linear infinite;
+}
+
+
+/* ROTATION */
+
+@keyframes cursorRotate {
+
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+
+}
+
+
+@keyframes cursorRotateReverse {
+
+    from {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+
+    to {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+}
+
+
+/* CROSSHAIR */
+
+.cursor-cross {
+    position: absolute;
+
+    background: rgba(255,255,255,.65);
+}
+
+
+/* HORIZONTAL */
+
+.cursor-cross.horizontal {
+    width: 75px;
+    height: 1px;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+}
+
+
+/* VERTICAL */
+
+.cursor-cross.vertical {
+    width: 1px;
+    height: 75px;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+}
+
+
+/* LABEL */
+
+.cursor-label {
+
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%) scale(.7);
+
+    font-family: Arial, sans-serif;
+
+    font-size: 7px;
+
+    letter-spacing: 2px;
+
+    color: #fff;
+
+    opacity: 0;
+
+    white-space: nowrap;
+
+    transition:
+        opacity .3s ease,
+        transform .3s ease;
+}
+
+
+/* =====================================================
+   HOVER MODE
+   ===================================================== */
+
+.cursor.hover .cursor-ring-1 {
+
+    width: 75px;
+    height: 75px;
+
+    border-color: #fff;
+
+}
+
+
+.cursor.hover .cursor-ring-2 {
+
+    width: 100px;
+    height: 100px;
+
+    border-color: rgba(255,255,255,.6);
+
+}
+
+
+.cursor.hover .cursor-core {
+
+    width: 12px;
+    height: 12px;
+
+}
+
+
+.cursor.hover .cursor-label {
+
+    opacity: 1;
+
+    transform:
+        translate(-50%, -50%)
+        scale(1);
+
+}
+
+
+/* HIDE CROSSHAIR WHEN HOVER */
+
+.cursor.hover .cursor-cross {
+
+    opacity: .15;
+
+}
+
+
+/* =====================================================
+   CLICK EFFECT
+   ===================================================== */
+
+.cursor.click .cursor-ring-1 {
+
+    width: 100px;
+    height: 100px;
+
+}
+
+
+.cursor.click .cursor-ring-2 {
+
+    width: 130px;
+    height: 130px;
+
+}
+
+
+.cursor.click .cursor-core {
+
+    width: 18px;
+    height: 18px;
+
+}
+
+
+/* =====================================================
+   TEXT SELECTION
+   ===================================================== */
+
+::selection {
+    background: #fff;
+    color: #000;
+}
+
+
+/* =====================================================
+   MOBILE
+   ===================================================== */
+
+@media (max-width: 768px) {
+
+    * {
+        cursor: auto !important;
+    }
+
+    .cursor {
+        display: none;
+    }
+
+}
+
+/* ==========================================
+   SECTION 8: SCHOOL HISTORY
+   ========================================== */
+.school-history-section {
+    position: relative;
+    padding: 120px 5% 140px 5%;
+    background: radial-gradient(circle at top, rgba(255,255,255,0.08), transparent 30%), #000;
+    overflow: hidden;
+}
+
+.school-bg-glow {
+    position: absolute;
+    width: 700px;
+    height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.12), transparent 65%);
+    top: -180px;
+    right: -180px;
+    filter: blur(20px);
+    animation: schoolGlowMove 8s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+.school-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    opacity: 0.35;
+    pointer-events: none;
+}
+
+.school-container {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.school-header {
+    max-width: 700px;
+    margin-bottom: 70px;
+}
+
+.school-eyebrow {
+    display: inline-block;
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--text-gray);
+    margin-bottom: 18px;
+}
+
+.school-title {
+    font-family: var(--font-heading);
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -3px;
+    text-transform: uppercase;
+    color: var(--text-white);
+}
+
+.break-text {
+    display: inline-block;
+    transition: transform 0.35s ease, filter 0.35s ease, opacity 0.35s ease;
+    cursor: pointer;
+}
+
+.break-text:hover {
+    transform: translateY(-6px) rotate(-2deg);
+    filter: drop-shadow(0 0 18px rgba(255,255,255,0.8));
+}
+
+.break-text.burst {
+    animation: textBurst 0.7s ease forwards;
+}
+
+.school-desc {
+    margin-top: 18px;
+    max-width: 560px;
+    color: var(--text-gray);
+    line-height: 1.8;
+    font-size: 0.98rem;
+}
+
+.school-timeline {
+    position: relative;
+    display: grid;
+    gap: 28px;
+    padding-left: 20px;
+}
+
+.school-timeline::before {
+    content: "";
+    position: absolute;
+    left: 10px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, transparent, rgba(255,255,255,0.28), transparent);
+}
+
+.school-item {
+    position: relative;
+    padding-left: 40px;
+    outline: none;
+}
+
+.school-dot {
+    position: absolute;
+    left: 0;
+    top: 28px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 18px rgba(255,255,255,0.8), 0 0 40px rgba(255,255,255,0.25);
+    transform: scale(0);
+    transition: transform 0.5s ease;
+}
+
+.school-card {
+    position: relative;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 24px;
+    padding: 30px;
+    backdrop-filter: blur(16px);
+    box-shadow: 0 16px 50px rgba(0,0,0,0.35);
+    transform: translateY(80px) scale(0.96);
+    opacity: 0;
+    transition: transform 0.8s cubic-bezier(.2,.9,.2,1), opacity 0.8s ease, border-color 0.8s ease;
+}
+
+.school-item.in-view .school-card {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+    border-color: rgba(255,255,255,0.25);
+}
+
+.school-item.in-view .school-dot {
+    transform: scale(1);
+}
+
+.school-year {
+    display: inline-block;
+    margin-bottom: 12px;
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+}
+
+.school-card h3 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    line-height: 1;
+    letter-spacing: -1px;
+    margin-bottom: 10px;
+    color: var(--text-white);
+}
+
+.school-card p {
+    color: var(--text-gray);
+    line-height: 1.8;
+    max-width: 760px;
+}
+
+/* Floating effect */
+.floating-text {
+    animation: floatText 4s ease-in-out infinite;
+}
+
+/* Burst effect */
+.school-item.burst .school-card {
+    animation: cardPop 0.45s ease forwards;
+}
+
+.school-item.burst .school-dot {
+    animation: dotPulse 0.45s ease forwards;
+}
+
+.school-item.burst .floating-text {
+    animation: textBurst 0.7s ease forwards;
+}
+
+@keyframes floatText {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+@keyframes textBurst {
+    0% {
+        transform: scale(1) translateY(0) rotate(0deg);
+        opacity: 1;
+        filter: blur(0);
+    }
+    35% {
+        transform: scale(1.15) translateY(-8px) rotate(-2deg);
+        opacity: 1;
+        filter: blur(0);
+    }
+    100% {
+        transform: scale(0.7) translateY(-35px) rotate(10deg);
+        opacity: 0;
+        filter: blur(8px);
+    }
+}
+
+@keyframes cardPop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+    100% { transform: scale(1); }
+}
+
+@keyframes dotPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.6); }
+    100% { transform: scale(1); }
+}
+
+@keyframes schoolGlowMove {
+    0% { transform: translate(0, 0) scale(1); opacity: 0.35; }
+    100% { transform: translate(-40px, 40px) scale(1.08); opacity: 0.7; }
+}
+
+@media (max-width: 768px) {
+    .school-history-section {
+        padding: 90px 5% 110px 5%;
+    }
+
+    .school-title {
+        font-size: clamp(2.5rem, 10vw, 4rem);
+    }
+
+    .school-card {
+        padding: 24px;
+    }
+
+    .school-timeline {
+        padding-left: 10px;
+    }
+}
+.school-link {
+    text-decoration: none;
+    color: inherit;
+}
+
+.school-link:visited {
+    color: inherit;
+}
+
+.school-link:hover,
+.school-link:focus {
+    text-decoration: none;
+    color: inherit;
+}
+/* ==========================================
+   SECTION 10: CLOSING / OUTRO
+   ========================================== */
+.closing-section {
+    position: relative;
+    padding: 140px 5% 100px;
+    background: #000;
+    overflow: hidden;
+}
+
+.closing-bg {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 50% 30%, rgba(255,255,255,0.12), transparent 28%),
+        radial-gradient(circle at 20% 80%, rgba(255,255,255,0.05), transparent 20%),
+        radial-gradient(circle at 80% 20%, rgba(255,255,255,0.05), transparent 20%);
+    pointer-events: none;
+}
+
+.closing-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    opacity: 0.2;
+    pointer-events: none;
+}
+
+.closing-container {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.closing-eyebrow {
+    display: inline-block;
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--text-gray);
+    margin-bottom: 18px;
+}
+
+.closing-title {
+    font-family: var(--font-heading);
+    font-size: clamp(3rem, 8vw, 7rem);
+    line-height: 0.88;
+    letter-spacing: -3px;
+    text-transform: uppercase;
+    color: var(--text-white);
+}
+
+.break-outro {
+    display: inline-block;
+    transition: transform 0.35s ease, opacity 0.35s ease, filter 0.35s ease;
+    cursor: pointer;
+}
+
+.break-outro:hover {
+    transform: translateY(-6px) scale(1.03) rotate(-1deg);
+    filter: drop-shadow(0 0 18px rgba(255,255,255,0.8));
+}
+
+.break-outro.burst {
+    animation: outroBurst 0.75s ease forwards;
+}
+
+.closing-text {
+    max-width: 620px;
+    margin: 18px auto 0;
+    color: var(--text-gray);
+    line-height: 1.8;
+    font-size: 1rem;
+}
+
+.closing-links {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 34px;
+}
+
+.closing-link {
+    text-decoration: none;
+    color: var(--text-white);
+    border: 1px solid rgba(255,255,255,0.18);
+    background: rgba(255,255,255,0.05);
+    padding: 14px 20px;
+    border-radius: 999px;
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.closing-link:hover {
+    transform: translateY(-3px) scale(1.03);
+    border-color: rgba(255,255,255,0.45);
+    box-shadow: 0 0 20px rgba(255,255,255,0.12);
+}
+
+.closing-marquee {
+    margin-top: 60px;
+    overflow: hidden;
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.closing-track {
+    display: flex;
+    gap: 32px;
+    width: max-content;
+    white-space: nowrap;
+    animation: closingScroll 18s linear infinite;
+}
+
+.closing-track span {
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+}
+
+@keyframes closingScroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+@keyframes outroBurst {
+    0% { transform: scale(1) translateY(0); opacity: 1; filter: blur(0); }
+    40% { transform: scale(1.15) translateY(-6px); opacity: 1; }
+    100% { transform: scale(0.7) translateY(-40px) rotate(8deg); opacity: 0; filter: blur(8px); }
+}
+
+@media (max-width: 768px) {
+    .closing-section {
+        padding: 110px 5% 80px;
+    }
+
+    .closing-links {
+        gap: 10px;
+    }
+
+    .closing-link {
+        padding: 12px 16px;
+    }
+}
+
+
+/* =====================================================
+   RESPONSIVE MOBILE + TABLET
+   ===================================================== */
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .hero-container {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .big-title {
+        font-size: clamp(3rem, 9vw, 6.5rem);
+        white-space: normal;
+        text-align: center;
+    }
+
+    .profile img {
+        max-width: 80vw;
+        max-height: 320px;
+    }
+
+    .timeline-content {
+        padding: 24px;
+    }
+
+    .contact-section,
+    .school-history-section,
+    .closing-section {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+}
+
+/* HP */
+@media (max-width: 768px) {
+
+    html {
+        overflow-x: hidden;
+        scroll-behavior: smooth;
+    }
+
+    body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    /* Hindari elemen besar menyebabkan horizontal scroll */
+    img,
+    video,
+    canvas,
+    svg {
+        max-width: 100%;
+    }
+
+    /* HERO */
+    .hero-section {
+        min-height: 100svh;
+        width: 100%;
+        overflow: hidden;
+    }
+
+    .hero-container {
+        width: 100%;
+        max-width: 100%;
+        min-height: calc(100svh - 55px);
+        padding: 80px 20px 30px;
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr auto;
+        gap: 20px;
+    }
+
+    .big-title {
+        grid-column: 1;
+        grid-row: 1;
+        width: 100%;
+        font-size: clamp(2.6rem, 13vw, 5rem);
+        line-height: .9;
+        letter-spacing: -2px;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        text-align: center;
+        z-index: 4;
+    }
+
+    .profile {
+        position: relative;
+        top: auto;
+        left: auto;
+        transform: none;
+        grid-column: 1;
+        grid-row: 2;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .profile img {
+        width: min(72vw, 300px);
+        max-width: 72vw;
+        max-height: 42svh;
+        height: auto;
+        object-fit: contain;
+    }
+
+    .bottom-left,
+    .bottom-right {
+        grid-column: 1;
+        width: 100%;
+        max-width: 100%;
+        text-align: center;
+        justify-self: center;
+    }
+
+    .bottom-left {
+        grid-row: 3;
+        font-size: .8rem;
+    }
+
+    .bottom-right {
+        grid-row: 4;
+        font-size: .75rem;
+    }
+
+    /* RUNNING TEXT */
+    .footer-bar {
+        padding: 9px 0;
+    }
+
+    .ticker {
+        gap: 24px;
+        animation-duration: 16s;
+    }
+
+    /* SECTION SPACING */
+    .school-history-section,
+    .contact-section,
+    .closing-section {
+        padding: 80px 20px;
+    }
+
+    .school-title,
+    .closing-title {
+        font-size: clamp(2.8rem, 14vw, 5rem);
+        letter-spacing: -2px;
+        overflow-wrap: anywhere;
+    }
+
+    .school-header {
+        margin-bottom: 45px;
+    }
+
+    .school-desc,
+    .closing-text {
+        font-size: .9rem;
+        line-height: 1.7;
+    }
+
+    /* SCHOOL TIMELINE */
+    .timeline-content {
+        padding: 20px;
+        border-radius: 14px;
+    }
+
+    .timeline-role {
+        font-size: 1.25rem;
+    }
+
+    .timeline-company {
+        font-size: .85rem;
+    }
+
+    /* 3D / CONTACT */
+    .contact-section {
+        perspective: 900px;
+    }
+
+    /* CLOSING */
+    .closing-links {
+        width: 100%;
+        gap: 8px;
+    }
+
+    .closing-link {
+        font-size: .7rem;
+        padding: 11px 14px;
+    }
+
+    .closing-marquee {
+        margin-top: 40px;
+    }
+
+    .closing-track {
+        gap: 22px;
+        animation-duration: 14s;
+    }
+
+    .closing-track span {
+        font-size: .75rem;
+        letter-spacing: 2px;
+    }
+
+    /* CUSTOM CURSOR: gunakan cursor HP normal.
+       Elemen .cursor tetap aman karena tidak tampil di layar sentuh. */
+    * {
+        cursor: auto !important;
+    }
+
+    .cursor {
+        display: none !important;
+    }
+
+    /* BURST / TEXT EFFECT */
+    .break-text,
+    .break-outro {
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Galaxy canvas/background */
+    #space {
+        width: 100%;
+        height: 100%;
+        max-width: none;
+    }
+}
+
+/* HP kecil */
+@media (max-width: 480px) {
+    .hero-container {
+        padding: 70px 15px 24px;
+    }
+
+    .big-title {
+        font-size: clamp(2.25rem, 14vw, 3.8rem);
+    }
+
+    .profile img {
+        width: min(78vw, 270px);
+        max-height: 38svh;
+    }
+
+    .school-history-section,
+    .contact-section,
+    .closing-section {
+        padding: 70px 15px;
+    }
+
+    .school-title,
+    .closing-title {
+        font-size: clamp(2.5rem, 15vw, 4rem);
+    }
+
+    .school-eyebrow,
+    .closing-eyebrow {
+        font-size: .7rem;
+        letter-spacing: 3px;
+    }
+
+    .timeline-content {
+        padding: 17px;
+    }
+
+    .timeline-role {
+        font-size: 1.1rem;
+    }
+
+    .closing-link {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* HP landscape */
+@media (max-width: 900px) and (orientation: landscape) {
+    .hero-section {
+        min-height: 100svh;
+    }
+
+    .hero-container {
+        padding-top: 45px;
+        padding-bottom: 20px;
+    }
+
+    .profile img {
+        max-height: 45svh;
+    }
+}
+
+/* Reduce motion untuk perangkat yang meminta animasi minimal */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
