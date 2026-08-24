@@ -2242,3 +2242,604 @@ body.loading {
         scroll-behavior: auto !important;
     }
 }
+/* =========================================================
+   FINAL MOBILE RESPONSIVE FIX
+   Tambahkan PALING BAWAH style.css
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    /* =====================================================
+       GLOBAL
+       ===================================================== */
+
+    html,
+    body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+    }
+
+    img,
+    video,
+    canvas,
+    svg {
+        max-width: 100%;
+    }
+
+
+    /* =====================================================
+       HERO
+       ===================================================== */
+
+    .hero-section {
+        width: 100%;
+        min-height: 100svh;
+        overflow: hidden;
+    }
+
+    .hero-container {
+        width: 100%;
+        max-width: 100%;
+        padding: 70px 20px 25px;
+    }
+
+    .cyber-object {
+        width: 90vw;
+        height: 90vw;
+        max-width: 420px;
+        max-height: 420px;
+    }
+
+    .glow-core {
+        width: 45vw;
+        height: 45vw;
+        max-width: 220px;
+        max-height: 220px;
+    }
+
+    .ring-1 {
+        width: 75vw;
+        height: 75vw;
+        max-width: 350px;
+        max-height: 350px;
+    }
+
+    .ring-2 {
+        width: 60vw;
+        height: 60vw;
+        max-width: 280px;
+        max-height: 280px;
+    }
+
+    .ring-3 {
+        width: 45vw;
+        height: 45vw;
+        max-width: 210px;
+        max-height: 210px;
+    }
+
+    .grid-sphere {
+        width: 80vw;
+        height: 80vw;
+        max-width: 380px;
+        max-height: 380px;
+    }
+
+
+    /* =====================================================
+       ABOUT SECTION
+       ===================================================== */
+
+    .about-section {
+        width: 100%;
+        min-height: auto;
+        padding: 80px 20px 70px;
+        overflow: hidden;
+    }
+
+    .about-container {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .left-col,
+    .right-col {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .sub-heading {
+        font-size: 0.85rem;
+        margin-bottom: 15px;
+    }
+
+    .main-title {
+        width: 100%;
+        font-size: clamp(3rem, 15vw, 5rem);
+        line-height: 0.85;
+        letter-spacing: -2px;
+        overflow-wrap: break-word;
+    }
+
+    .status-dot-error {
+        margin-top: 35px;
+    }
+
+    .right-col {
+        gap: 25px;
+    }
+
+    .title-wrapper {
+        width: 100%;
+        padding-left: 15px;
+    }
+
+    .title-wrapper h3 {
+        font-size: clamp(1.5rem, 7vw, 2rem);
+        line-height: 1.15;
+        overflow-wrap: break-word;
+    }
+
+    .description {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .description p {
+        width: 100%;
+        max-width: 100%;
+        font-size: 0.9rem;
+        line-height: 1.7;
+        overflow-wrap: break-word;
+    }
+
+    .stats-grid {
+        width: 100%;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .stat-card {
+        min-width: 0;
+        padding: 18px 14px;
+    }
+
+    .stat-number {
+        font-size: clamp(2rem, 10vw, 3rem);
+    }
+
+    .stat-label {
+        font-size: 0.65rem;
+    }
+
+
+    /* =====================================================
+       PROJECT GALLERY
+       ===================================================== */
+
+    .projects-gallery-section {
+        width: 100%;
+        padding: 70px 0 80px;
+        overflow: hidden;
+    }
+
+    .gallery-header {
+        padding: 0 20px;
+        margin-bottom: 30px;
+    }
+
+    .gallery-title {
+        font-size: clamp(2rem, 11vw, 3.5rem);
+    }
+
+    .marquee-gallery {
+        width: 100%;
+        overflow: hidden;
+    }
+
+    .gallery-track {
+        gap: 15px;
+    }
+
+    .project-card {
+        width: calc(100vw - 40px);
+        max-width: 360px;
+        height: 220px;
+        border-radius: 14px;
+    }
+
+    .card-info {
+        padding: 15px;
+    }
+
+    .card-info h4 {
+        font-size: 0.95rem;
+    }
+
+
+    /* =====================================================
+       TOOLS / BENTO
+       ===================================================== */
+
+    .tools-section {
+        width: 100%;
+        padding: 75px 20px;
+        overflow: hidden;
+    }
+
+    .tools-container {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .tools-header {
+        margin-bottom: 35px;
+    }
+
+    .tools-header h2,
+    .title-white {
+        font-size: clamp(2.5rem, 13vw, 4rem);
+        line-height: 0.95;
+        letter-spacing: -2px;
+    }
+
+    .bento-grid {
+        width: 100%;
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .bento-card {
+        width: 100%;
+        min-width: 0;
+        min-height: 190px;
+        padding: 22px;
+        border-radius: 18px;
+    }
+
+    .bento-card.span-2 {
+        grid-column: span 1;
+    }
+
+    .card-title {
+        font-size: clamp(1.8rem, 9vw, 2.5rem);
+    }
+
+    .watermark-text {
+        font-size: 3.5rem;
+        max-width: 100%;
+        overflow: hidden;
+    }
+
+
+    /* =====================================================
+       STACKED PROJECTS
+       ===================================================== */
+
+    .stacked-projects-section {
+        width: 100%;
+        padding: 70px 20px 90px;
+        overflow: hidden;
+    }
+
+    .section-title-wrapper {
+        margin-bottom: 40px;
+    }
+
+    .title-main {
+        font-size: clamp(2.8rem, 14vw, 5rem);
+        line-height: 0.9;
+    }
+
+    .cards-stack-container {
+        width: 100%;
+        max-width: 100%;
+        gap: 25px;
+    }
+
+    .stack-card {
+        width: 100%;
+        min-width: 0;
+        min-height: auto;
+        padding: 25px;
+        border-radius: 24px;
+        position: sticky;
+    }
+
+    .stack-card.card-1 {
+        top: 20px;
+    }
+
+    .stack-card.card-2 {
+        top: 40px;
+    }
+
+    .stack-card.card-3 {
+        top: 60px;
+    }
+
+    .card-content {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .project-title {
+        font-size: clamp(2.4rem, 12vw, 4rem);
+    }
+
+    .project-desc {
+        width: 100%;
+        max-width: 100%;
+        font-size: 0.9rem;
+    }
+
+    .card-image {
+        width: 100%;
+        height: min(65vw, 300px);
+        border-radius: 16px;
+    }
+
+
+    /* =====================================================
+       EXPERIENCE / TIMELINE
+       ===================================================== */
+
+    .experience-section {
+        width: 100%;
+        padding: 80px 20px;
+        overflow: hidden;
+    }
+
+    .experience-container {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .section-title {
+        font-size: clamp(2.5rem, 12vw, 4rem);
+        margin-bottom: 40px;
+    }
+
+    .timeline-3d {
+        margin-left: 8px;
+        padding-left: 25px;
+    }
+
+    .timeline-item {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .timeline-dot {
+        left: -34px;
+        width: 13px;
+        height: 13px;
+    }
+
+    .timeline-content {
+        width: 100%;
+        padding: 20px;
+        border-radius: 14px;
+    }
+
+    .timeline-role {
+        font-size: 1.2rem;
+    }
+
+    .timeline-company {
+        font-size: 0.85rem;
+    }
+
+    .timeline-content p {
+        font-size: 0.85rem;
+        line-height: 1.7;
+    }
+
+
+    /* =====================================================
+       SCHOOL
+       ===================================================== */
+
+    .school-history-section {
+        width: 100%;
+        padding: 75px 20px 90px;
+        overflow: hidden;
+    }
+
+    .school-container {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .school-header {
+        width: 100%;
+        max-width: 100%;
+        margin-bottom: 40px;
+    }
+
+    .school-title {
+        font-size: clamp(2.7rem, 14vw, 5rem);
+        overflow-wrap: break-word;
+    }
+
+    .school-desc {
+        width: 100%;
+        max-width: 100%;
+        font-size: 0.9rem;
+    }
+
+    .school-timeline {
+        width: 100%;
+        padding-left: 10px;
+    }
+
+    .school-item {
+        width: 100%;
+        padding-left: 30px;
+    }
+
+    .school-card {
+        width: 100%;
+        padding: 20px;
+        border-radius: 18px;
+    }
+
+
+    /* =====================================================
+       CONTACT
+       ===================================================== */
+
+    .contact-section {
+        width: 100%;
+        padding: 75px 20px;
+        overflow: hidden;
+    }
+
+    .contact-container {
+        width: 100%;
+        max-width: 100%;
+    }
+
+
+    /* =====================================================
+       CLOSING
+       ===================================================== */
+
+    .closing-section {
+        width: 100%;
+        padding: 90px 20px 70px;
+        overflow: hidden;
+    }
+
+    .closing-container {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .closing-title {
+        font-size: clamp(2.7rem, 14vw, 5rem);
+        overflow-wrap: break-word;
+    }
+
+    .closing-text {
+        width: 100%;
+        max-width: 100%;
+        font-size: 0.9rem;
+    }
+
+    .closing-links {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .closing-link {
+        width: 100%;
+        text-align: center;
+    }
+
+
+    /* =====================================================
+       GALAXY
+       ===================================================== */
+
+    #space,
+    #stars {
+        width: 100%;
+        max-width: none;
+        overflow: hidden;
+    }
+
+
+    /* =====================================================
+       TOUCH DEVICE
+       ===================================================== */
+
+    .break-text,
+    .break-outro {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+}
+
+
+/* =========================================================
+   HP KECIL 360px - 480px
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+    .hero-container {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .about-section {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .main-title {
+        font-size: clamp(2.8rem, 15vw, 4.5rem);
+    }
+
+    .title-wrapper h3 {
+        font-size: 1.5rem;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-card {
+        min-height: 110px;
+    }
+
+    .project-card {
+        width: calc(100vw - 30px);
+        max-width: 350px;
+        height: 210px;
+    }
+
+    .tools-section {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .stacked-projects-section {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .stack-card {
+        padding: 20px;
+    }
+
+    .card-image {
+        height: 220px;
+    }
+
+    .experience-section,
+    .school-history-section,
+    .contact-section,
+    .closing-section {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+}   
