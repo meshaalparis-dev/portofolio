@@ -2843,3 +2843,274 @@ body.loading {
     }
 
 }   
+
+/* ==============================
+   SELECTED WORKS
+============================== */
+
+.works-section {
+    width: 100%;
+    padding: 20px;
+    background: #f4f4f6;
+    position: relative;
+}
+
+/* PROJECT CARD */
+
+.work-card {
+    width: 100%;
+    min-height: 650px;
+    border-radius: 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 100px 12%;
+    position: sticky;
+    top: 20px;
+    overflow: hidden;
+    margin-bottom: 30px;
+}
+
+/* DARK CARD */
+
+.work-dark {
+    background: #050812;
+    color: white;
+    z-index: 1;
+}
+
+/* BLUE CARD */
+
+.work-blue {
+    background: #83cbd6;
+    color: #050505;
+    z-index: 2;
+}
+
+/* WHITE CARD */
+
+.work-white {
+    background: #e8e8e8;
+    color: #050505;
+    z-index: 3;
+}
+
+/* CONTENT */
+
+.work-content {
+    max-width: 450px;
+}
+
+.work-number {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #80cedb;
+}
+
+.work-blue .work-number,
+.work-white .work-number {
+    color: #444;
+}
+
+/* TITLE */
+
+.work-content h2 {
+    font-size: clamp(45px, 6vw, 85px);
+    font-weight: 900;
+    letter-spacing: -5px;
+    line-height: 0.95;
+    margin: 12px 0 20px;
+    text-transform: uppercase;
+}
+
+/* DESCRIPTION */
+
+.work-content p {
+    max-width: 380px;
+    font-size: 14px;
+    line-height: 1.8;
+    opacity: 0.75;
+    margin-bottom: 25px;
+}
+
+/* TAGS */
+
+.work-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 30px;
+}
+
+.work-tags span {
+    border: 1px solid currentColor;
+    border-radius: 30px;
+    padding: 8px 14px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* LINK */
+
+.work-link {
+    display: inline-block;
+    color: inherit;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 900;
+    border-bottom: 2px solid currentColor;
+    padding-bottom: 7px;
+    transition: 0.3s;
+}
+
+.work-link:hover {
+    letter-spacing: 2px;
+}
+
+/* IMAGE */
+
+.work-image {
+    width: 100%;
+    height: 380px;
+    border-radius: 15px;
+    overflow: hidden;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(128,128,128,0.2);
+}
+
+.work-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s ease;
+}
+
+.work-card:hover .work-image img {
+    transform: scale(1.05);
+}
+
+.work-card {
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, 0.12),
+        0 5px 15px rgba(0, 0, 0, 0.06);
+
+    transition: 
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+
+.work-card:hover {
+    box-shadow:
+        0 25px 55px rgba(0, 0, 0, 0.18),
+        0 10px 25px rgba(0, 0, 0, 0.08);
+}
+.work-card {
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.20);
+}
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 768px) {
+
+    .works-section {
+        padding: 10px;
+    }
+
+    .work-card {
+        min-height: auto;
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 70px 30px;
+        border-radius: 35px;
+        top: 10px;
+    }
+
+    .work-content h2 {
+        font-size: 55px;
+        letter-spacing: -3px;
+    }
+
+    .work-image {
+        height: 250px;
+    }
+
+}
+/* =================================
+   SECTION DIVIDER
+================================= */
+
+.section-divider {
+    width: 100%;
+    min-height: 680px;
+    background: #f4f4f6;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* LABEL */
+
+.divider-label {
+    position: absolute;
+    top: 65px;
+    left: 21.7%;
+    font-size: 13px;
+    font-weight: 900;
+    color: #080808;
+}
+
+/* TITLE */
+
+.divider-title {
+    width: 100%;
+    text-align: center;
+    padding: 20px;
+}
+
+.divider-title h2 {
+    font-family: Arial, sans-serif;
+    font-size: clamp(55px, 8.5vw, 110px);
+    font-weight: 900;
+    line-height: 0.88;
+    letter-spacing: -6px;
+    color: #000;
+    margin: 0;
+    text-transform: uppercase;
+}
+
+/* BOTTOM CURVE */
+
+.divider-bottom {
+    position: absolute;
+    bottom: -50px;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    background: #050812;
+    border-radius: 70px 70px 0 0;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .section-divider {
+        min-height: 500px;
+    }
+
+    .divider-label {
+        left: 10%;
+        top: 50px;
+    }
+
+    .divider-title h2 {
+        font-size: 12vw;
+        letter-spacing: -3px;
+    }
+
+}
